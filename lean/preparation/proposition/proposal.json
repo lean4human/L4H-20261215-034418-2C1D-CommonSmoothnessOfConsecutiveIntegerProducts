@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "固定正整数 $r$ 和实数 $\\alpha\\ge 1$。令正整数 $k$ 趋于无穷，保持 $r$ 和 $\\alpha$ 固定。",
+      "id": "fixed-parameters",
+      "lean_fragment": "∀ (r : ℕ) (α c : ℝ), 0 < r → 1 ≤ α →\n      let cutoff : ℕ → ℝ := fun k => (k : ℝ) ^ α",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $P(m)$ for the largest prime factor of $m$ when $m>1$, and count $1$ as smooth. Let $U(x,k)=\\#\\{m\\in\\mathbb{Z}_{>0}: m\\le x,\\ P(m)\\le k\\}$ with that convention.",
+      "id": "one-point-count",
+      "lean_fragment": "let indices : ℕ → Finset ℕ := fun k => Finset.Icc 1 (Nat.floor (cutoff k))\n      Filter.Tendsto\n        (fun k : ℕ =>\n          (((indices k).filter (fun m => m.maxPrimeFac ≤ k)).card : ℝ) / cutoff k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equation (2) defines $c_\\alpha=\\lim_{k\\to\\infty}U(k^\\alpha,k)/k^\\alpha$.",
+      "id": "marginal-limit",
+      "lean_fragment": "Filter.Tendsto\n        (fun k : ℕ =>\n          (((indices k).filter (fun m => m.maxPrimeFac ≤ k)).card : ℝ) / cutoff k)\n        Filter.atTop (nhds c) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\#\\left\\{n\\in\\mathbb{Z}_{>0}:n<k^\\alpha,\\ P\\left(\\prod_{i=1}^{r}(n+i)\\right)\\le k\\right\\}",
+      "id": "consecutive-product",
+      "lean_fragment": "(((indices k).filter (fun n =>\n            (n : ℝ) < cutoff k ∧\n              ∀ i ∈ Finset.Icc 1 r, (n + i).maxPrimeFac ≤ k)).card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\lim_{k\\to\\infty}\\frac{\\#\\left\\{n\\in\\mathbb{Z}_{>0}:n<k^\\alpha,\\ P\\left(\\prod_{i=1}^{r}(n+i)\\right)\\le k\\right\\}}{k^\\alpha}=c_\\alpha^r.$$",
+      "id": "asserted-limit",
+      "lean_fragment": "Filter.Tendsto\n        (fun k : ℕ =>\n          (((indices k).filter (fun n =>\n            (n : ℝ) < cutoff k ∧\n              ∀ i ∈ Finset.Icc 1 r, (n + i).maxPrimeFac ≤ k)).card : ℝ) / cutoff k)\n        Filter.atTop (nhds (c ^ r))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5b8dc9beeab182867f77b8b7cd7e8b0e3ad59b72",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the common-cutoff count as a normalized limit for every fixed positive block length, with the constant determined by the single-integer limit.",
+      "credit": "Paul Erdős posed the fixed-length conjecture in his 1976 paper. He credited de Bruijn and others with the single-integer asymptotic. OpenAI's fixed-scale joint Dickman law gives the two-term case.",
+      "motivation": "The density of integers with no prime factor above a given cutoff is known. Erdős asks whether the densities multiply when a fixed block of consecutive integers shares that cutoff.",
+      "statement": "Does the following limit hold for every fixed block length and exponent?\n\n$$\\lim_{k\\to\\infty}\\frac{\\#\\left\\{n\\in\\mathbb{Z}_{>0}:n<k^\\alpha,\\ P\\left(\\prod_{i=1}^{r}(n+i)\\right)\\le k\\right\\}}{k^\\alpha}=c_\\alpha^r.$$",
+      "title": "Erdős’s smoothness conjecture for products of consecutive integers at a common cutoff"
+    },
+    "zh": {
+      "contribution": "冻结目标用单点极限确定常数，并对每个正的固定块长写出同一阈值下合格起点的归一化极限。",
+      "credit": "埃尔德什在 1976 年的论文中提出固定块长猜想，并将单点渐近归功于德布鲁因等人。OpenAI 的固定尺度联合 Dickman 定律给出两项情形。",
+      "motivation": "已知单个整数的素因子全部不超过给定阈值时的渐近比例。埃尔德什询问，同一阈值用于固定长度的连续块时，整块的比例是否等于单项比例的相应次幂。",
+      "statement": "对每个固定块长和指数，下列极限是否成立？\n\n$$\\lim_{k\\to\\infty}\\frac{\\#\\left\\{n\\in\\mathbb{Z}_{>0}:n<k^\\alpha,\\ P\\left(\\prod_{i=1}^{r}(n+i)\\right)\\le k\\right\\}}{k^\\alpha}=c_\\alpha^r.$$",
+      "title": "埃尔德什关于连续整数乘积在同一阈值下的光滑性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-034418-2C1D-CommonSmoothnessOfConsecutiveIntegerProducts",
+  "review_scope": {
+    "boundary_cases": "第 273 页未重新列出 α 的区间。冻结稿采用式（2）后讨论的 α≥1。若连同 0<α<1 的平凡情形一起考虑，固定 r 时最终 k^α+r≤k，整块与单点比例均趋于 1。k=0 是自然数索引的有限前缀。α=1 时只有末尾有界个块可能超出 k。",
+    "correspondence": {
+      "conclusion": "第 273 页页首的 (c_α^r+o(1))k^α 等价于归一化极限等于 c_α^r，对应冻结稿第 7、35 行及 Lean 第 14–19 行。",
+      "correspondence": "每个 n+i 都为正且大于 1。由素数整除乘积的性质，P(∏(n+i))≤k 当且仅当 P(n+i)≤k 对 i=1,…,r 全部成立。实数小于筛选保留严格的计数上端点。",
+      "definitions": "第 271 页末段规定最大素因子 P、弱端点计数 U 和块内计数 g。冻结稿第 15、39 行给出 P、U 和 c_α，Lean 第 8–12 行实现同一单点计数。",
+      "hypotheses": "冻结稿第 15、39 行和 Lean 第 7–9 行固定正整数 r、实数 α≥1。正整数 k 沿 atTop 趋向无穷，计数尺度是实数 k^α。",
+      "reviewer": "site-review-rzEdlEnS737kpOyU_GEIQmVWECwGWJDRHZVD9qK0lG4",
+      "scope": "审核对象是印刷第 273 页页首的固定长度乘积猜想及其双语与 Lean 表述。式（5）的块内计数第二矩属于同页另一条陈述。",
+      "source_statement": "Er76e 印刷第 273 页页首以 “More generally I conjecture” 引出固定 r 和 α 的乘积计数，作为第 272 页末讨论相邻两项之后的一般化。"
+    },
+    "dependencies": "语义核对依赖 Er76e 第 271–273 页、Mathlib 的 Nat.maxPrimeFac 与 Nat.floor、实数极限唯一性及正整数乘积的素因子性质。后续两项结果只用于核对归功与引文。",
+    "domains": "k、r、m、n、i 都以自然数表示，r、m、n、i 按各自条件取正值。α 和 c 为实数，指数 α 的底数 k 强制转换为实数，指数 r 保留自然数类型。",
+    "nonvacuity": "式（2）为每个允许的 α 提供 c_α，实数极限的唯一性排除其他 c。用该值实例化 Lean 前件可推出原文，反过来以唯一性识别任一前件中的 c 即可由原文推出 Lean。",
+    "preparer": "site-publication-5b8dc9beeab182867f77b8b7cd7e8b0e3ad59b72",
+    "reviewer": "site-review-rzEdlEnS737kpOyU_GEIQmVWECwGWJDRHZVD9qK0lG4",
+    "source_sha256": "537e7ed44b643b4831b7797b0cb1553cf214b994e453291f7d7db6c02225c694",
+    "target_digest": "a14452ab14b79ea0f0964593656f22906c5b6796e56ff5b4e2b7d46f83b0b44e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed page 273, the opening conjecture about the product of a fixed number of consecutive shifts. See page 271 for the definitions and page 272, equation (2), for the constant.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the full fixed-length conjecture in 1976 and cited de Bruijn and others for the one-point constant. The OpenAI joint Dickman law for two consecutive integers and the fixed-scale law in Section 11.3, equation (11.7), give the two-term case by setting the counting endpoint equal to the threshold to the power alpha.",
+    "revision": "5b8dc9beeab182867f77b8b7cd7e8b0e3ad59b72",
+    "sha256": "537e7ed44b643b4831b7797b0cb1553cf214b994e453291f7d7db6c02225c694"
+  },
+  "source_digest": "537e7ed44b643b4831b7797b0cb1553cf214b994e453291f7d7db6c02225c694",
+  "sources": {
+    "README.md": {
+      "sha256": "537e7ed44b643b4831b7797b0cb1553cf214b994e453291f7d7db6c02225c694"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nby\n  classical\n  exact\n    ∀ (r : ℕ) (α c : ℝ), 0 < r → 1 ≤ α →\n      let cutoff : ℕ → ℝ := fun k => (k : ℝ) ^ α\n      let indices : ℕ → Finset ℕ := fun k => Finset.Icc 1 (Nat.floor (cutoff k))\n      Filter.Tendsto\n        (fun k : ℕ =>\n          (((indices k).filter (fun m => m.maxPrimeFac ≤ k)).card : ℝ) / cutoff k)\n        Filter.atTop (nhds c) →\n      Filter.Tendsto\n        (fun k : ℕ =>\n          (((indices k).filter (fun n =>\n            (n : ℝ) < cutoff k ∧\n              ∀ i ∈ Finset.Icc 1 r, (n + i).maxPrimeFac ≤ k)).card : ℝ) / cutoff k)\n        Filter.atTop (nhds (c ^ r))\n)\n",
+    "state": "preparing",
+    "target_digest": "a14452ab14b79ea0f0964593656f22906c5b6796e56ff5b4e2b7d46f83b0b44e"
+  },
+  "target_id": "proposition"
+}

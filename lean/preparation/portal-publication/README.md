@@ -30,7 +30,7 @@ Location: Printed page 273, the opening conjecture about the product of a fixed 
 
 Paul Erdős posed the full fixed-length conjecture in 1976 and cited de Bruijn and others for the one-point constant. The OpenAI joint Dickman law for two consecutive integers and the fixed-scale law in Section 11.3, equation (11.7), give the two-term case by setting the counting endpoint equal to the threshold to the power alpha.
 
-Previous manuscript commit: `074d2a9fe371ebf2ea59d15c5c817b0c3d8f89b8`
+Previous manuscript commit: `5b8dc9beeab182867f77b8b7cd7e8b0e3ad59b72`
 
 ## 中文题名
 

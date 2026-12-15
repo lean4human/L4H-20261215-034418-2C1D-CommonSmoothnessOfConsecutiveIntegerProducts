@@ -15,6 +15,6 @@ by
         (fun k : ℕ =>
           (((indices k).filter (fun n =>
             (n : ℝ) < cutoff k ∧
-              ∀ i ∈ Finset.Icc 1 r, (n + i).maxPrimeFac ≤ k)).card : ℝ) / cutoff k)
+              ∀ i ∈ Finset.Icc 1 r, Nat.maxPrimeFac (n + i) ≤ k)).card : ℝ) / cutoff k)
         Filter.atTop (nhds (c ^ r))
 )

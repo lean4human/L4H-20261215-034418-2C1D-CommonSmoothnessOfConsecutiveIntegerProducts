@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a14452ab14b79ea0f0964593656f22906c5b6796e56ff5b4e2b7d46f83b0b44e",
-      "source": {
-        "revision": "5b8dc9beeab182867f77b8b7cd7e8b0e3ad59b72",
-        "path": "README.md",
-        "sha256": "537e7ed44b643b4831b7797b0cb1553cf214b994e453291f7d7db6c02225c694",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed page 273, the opening conjecture about the product of a fixed number of consecutive shifts. See page 271 for the definitions and page 272, equation (2), for the constant.",
-        "prior_credit": "Paul Erdős posed the full fixed-length conjecture in 1976 and cited de Bruijn and others for the one-point constant. The OpenAI joint Dickman law for two consecutive integers and the fixed-scale law in Section 11.3, equation (11.7), give the two-term case by setting the counting endpoint equal to the threshold to the power alpha."
-      },
       "reading": {
         "en": {
           "statement": "Does the following limit hold for every fixed block length and exponent?\n\n$$\\lim_{k\\to\\infty}\\frac{\\#\\left\\{n\\in\\mathbb{Z}_{>0}:n<k^\\alpha,\\ P\\left(\\prod_{i=1}^{r}(n+i)\\right)\\le k\\right\\}}{k^\\alpha}=c_\\alpha^r.$$",
@@ -35,7 +23,43 @@
           "title": "埃尔德什关于连续整数乘积在同一阈值下的光滑性猜想",
           "value": "对每个固定长度，刻画由同一个素因子阈值限制的连续整数块所占的极限比例。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "第 273 页未重新列出 α 的区间。冻结稿采用式（2）后讨论的 α≥1。若连同 0<α<1 的平凡情形一起考虑，固定 r 时最终 k^α+r≤k，整块与单点比例均趋于 1。k=0 是自然数索引的有限前缀。α=1 时只有末尾有界个块可能超出 k。",
+        "correspondence": {
+          "conclusion": "第 273 页页首的 (c_α^r+o(1))k^α 等价于归一化极限等于 c_α^r，对应冻结稿第 7、35 行及 Lean 第 14–19 行。",
+          "correspondence": "每个 n+i 都为正且大于 1。由素数整除乘积的性质，P(∏(n+i))≤k 当且仅当 P(n+i)≤k 对 i=1,…,r 全部成立。实数小于筛选保留严格的计数上端点。",
+          "definitions": "第 271 页末段规定最大素因子 P、弱端点计数 U 和块内计数 g。冻结稿第 15、39 行给出 P、U 和 c_α，Lean 第 8–12 行实现同一单点计数。",
+          "hypotheses": "冻结稿第 15、39 行和 Lean 第 7–9 行固定正整数 r、实数 α≥1。正整数 k 沿 atTop 趋向无穷，计数尺度是实数 k^α。",
+          "reviewer": "site-review-rzEdlEnS737kpOyU_GEIQmVWECwGWJDRHZVD9qK0lG4",
+          "scope": "审核对象是印刷第 273 页页首的固定长度乘积猜想及其双语与 Lean 表述。式（5）的块内计数第二矩属于同页另一条陈述。",
+          "source_statement": "Er76e 印刷第 273 页页首以 “More generally I conjecture” 引出固定 r 和 α 的乘积计数，作为第 272 页末讨论相邻两项之后的一般化。"
+        },
+        "dependencies": "语义核对依赖 Er76e 第 271–273 页、Mathlib 的 Nat.maxPrimeFac 与 Nat.floor、实数极限唯一性及正整数乘积的素因子性质。后续两项结果只用于核对归功与引文。",
+        "domains": "k、r、m、n、i 都以自然数表示，r、m、n、i 按各自条件取正值。α 和 c 为实数，指数 α 的底数 k 强制转换为实数，指数 r 保留自然数类型。",
+        "evidence": {
+          "audit_sha256": "bed1d68fc40f61112a17b77e3d9c98360089d05e7837bf364e0623d7091a9568",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5ab05467fe72d2ba6c9de83122fcb6da9ca1dc2b54262f9f4c50e999cbddfce4"
+        },
+        "nonvacuity": "式（2）为每个允许的 α 提供 c_α，实数极限的唯一性排除其他 c。用该值实例化 Lean 前件可推出原文，反过来以唯一性识别任一前件中的 c 即可由原文推出 Lean。",
+        "preparer": "site-publication-5b8dc9beeab182867f77b8b7cd7e8b0e3ad59b72",
+        "reviewer": "site-review-rzEdlEnS737kpOyU_GEIQmVWECwGWJDRHZVD9qK0lG4",
+        "source_sha256": "537e7ed44b643b4831b7797b0cb1553cf214b994e453291f7d7db6c02225c694",
+        "target_digest": "a14452ab14b79ea0f0964593656f22906c5b6796e56ff5b4e2b7d46f83b0b44e"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed page 273, the opening conjecture about the product of a fixed number of consecutive shifts. See page 271 for the definitions and page 272, equation (2), for the constant.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős posed the full fixed-length conjecture in 1976 and cited de Bruijn and others for the one-point constant. The OpenAI joint Dickman law for two consecutive integers and the fixed-scale law in Section 11.3, equation (11.7), give the two-term case by setting the counting endpoint equal to the threshold to the power alpha.",
+        "revision": "5b8dc9beeab182867f77b8b7cd7e8b0e3ad59b72",
+        "sha256": "537e7ed44b643b4831b7797b0cb1553cf214b994e453291f7d7db6c02225c694"
+      },
+      "state": "ready",
+      "target_digest": "a14452ab14b79ea0f0964593656f22906c5b6796e56ff5b4e2b7d46f83b0b44e"
     }
   }
 }

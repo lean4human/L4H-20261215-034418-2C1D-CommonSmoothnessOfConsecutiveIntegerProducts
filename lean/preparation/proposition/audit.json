@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "r=1 和 α=1 均纳入。Lean 的自然数包含 0，而 atTop 对任意充分大的 k 求值，去掉该初始项保留同一极限。",
+      "clause": "fixed-parameters",
+      "conclusion": "目标适用于任意一个固定的正块长以及固定实数指数 α≥1，分子分母使用同一个实数尺度。",
+      "definitions": "cutoff k 是先把自然数 k 转成实数再取实数指数 α 得到的计数上界，阈值仍是整数 k。",
+      "dependencies": "冻结稿第 33–39 行与 Target.lean 第 7–9 行对应。原刊第 271–273 页提供块长、阈值、实数尺度及固定参数的语境。",
+      "hypotheses": "第 273 页明确写 r、α 固定。第 271 页用 k 同时标记整数块的长度和素因子阈值。第 272 页式（2）后讨论 1≤α≤2 和 α>2。",
+      "nonvacuity": "整组允许参数确有实例，例如 r=2、α=2，且所需的单点极限由原刊式（2）给出。",
+      "quantifiers": "任取正整数 r 与实数 α≥1 后固定，再令自然数 k 走向无穷。对每对参数分别取极限。",
+      "scope_and_credit": "埃尔德什第 273 页所写的固定参数语境保留在目标中。第 272 页前两条定理使用的 α>1 属于各自的定理假设。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m=1 时 Nat.maxPrimeFac 1 = 1，所以所有正整数 k 都会接受 1。整数端点可被计入，非整数端点的向下取整保持同一集合。",
+      "clause": "one-point-count",
+      "conclusion": "Target.lean 第 9–12 行用满足条件的基数转成实数，再除以真实端点 k^α，得到式（2）的归一化单点计数。",
+      "definitions": "Finset.Icc 1 (Nat.floor (cutoff k)) 恰为 1≤m≤k^α 的整数集合，Nat.maxPrimeFac 给出最大素因子。",
+      "dependencies": "原刊第 271 页末段、冻结稿第 15 与 39 行、Target.lean 第 9–12 行及公开 Mathlib 的 Nat.maxPrimeFac_one。",
+      "hypotheses": "第 271 页定义 U(x,k) 采用 m≤x、P(m)≤k，稿中明确约定把 1 当作光滑数。",
+      "nonvacuity": "对于 k≥1 和 α≥1，计数尺度至少为一且计数含 1，分母为正，统计与光滑数约定均可落实。",
+      "quantifiers": "每个自然数 k 各自统计一次所有满足弱上端点的正整数 m，并以同一个 k 判定每个 m。",
+      "scope_and_credit": "此处承接埃尔德什的单点记号 U，分子具有弱计数端点；第 273 页乘积计数的严格端点由另一筛选条件实现。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 α=1 时，每个 1≤m≤k 的 m 都符合阈值，因此该归一化计数在正整数 k 上为 1。",
+      "clause": "marginal-limit",
+      "conclusion": "把式（2）除以 k^α 得到与冻结 Lean 前件一致的极限，并由唯一性把任何满足前件的 c 识别为 c_α。",
+      "definitions": "Filter.Tendsto 从 ℕ 的 atTop 到实数的 nhds c 表示单点归一化计数沿自然数 k 趋向 c。",
+      "dependencies": "原刊第 272 页式（2）和紧接其后的区间说明，冻结稿第 15 与 39 行，Target.lean 第 10–13 行，实数极限唯一性。",
+      "hypotheses": "原刊第 272 页式（2）写 U(k^α,k)=(c_α+o(1))k^α，且 k 足够大时 k^α 为正。",
+      "nonvacuity": "任一允许的 α 都有式（2）给出的实际极限；若乘积极限在某个 r 和 α 失败，取 c=c_α 即能使命题的这一实例失败。",
+      "quantifiers": "对每个固定 α 和每个实数 c 写出条件命题。式（2）给出该 α 下存在的 c_α，实数极限唯一，因而只有该 c 能满足前件。",
+      "scope_and_credit": "原刊将单点渐近归功于 de Bruijn 等人。OpenAI 预印本引理 11.1 的式（11.2）可在 α>1 时把 c_α 识别为 ρ(α)。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若 k^α 为整数，额外的实数小于筛选删去 n=k^α。若 k^α 非整数，底集合上端已恰当。各因子 n+i≥2。",
+      "clause": "consecutive-product",
+      "conclusion": "Lean 第 16–18 行统计 1≤n<k^α 且对所有 i∈[1,r] 都有 P(n+i)≤k 的起点，恰为原刊页首指定的个数。",
+      "definitions": "第 271 页的 P 是最大素因子。正整数乘积的素因子集合是各因子的素因子集合的并，故逐项测试与乘积测试等价。",
+      "dependencies": "原刊第 271 页末段和第 273 页页首显示式，冻结稿第 7 与 35 行及 Target.lean 第 16–18 行。",
+      "hypotheses": "第 273 页明确要求 n<k^α，乘积中的位移从 1 取到 r，最大素因子允许等于 k。起点为正整数。",
+      "nonvacuity": "r=1 给出单个位移的光滑性，r=2 给出相邻两项的共同光滑性，有限集合的全称筛选在两种情形均有对应项。",
+      "quantifiers": "每个候选起点 n 都须使 1≤i≤r 的每个整数位移通过同一 k 的测试，整块合格才为该 n 贡献一次。",
+      "scope_and_credit": "这里实现埃尔德什页首提出的整块共同阈值命题。素因数分解给出了由显示式到 Lean 逐项条件的双向等价。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α=1 时只有末尾 r−1 个起点可能有位移大于 k，极限为 1。r=1 时位移只改变有界个端点，式（2）直接给出结论。",
+      "clause": "asserted-limit",
+      "conclusion": "原刊的渐近式与以 k^α 归一化后的极限等于 c_α^r 可双向互推。第 14–19 行准确写出后者。",
+      "definitions": "归一化计数是基数除以实数 k^α，右端 c ^ r 是实数 c 的自然数幂，与 c_α 的 r 次幂一致。",
+      "dependencies": "原刊第 272 页式（2）及第 273 页页首，冻结稿第 7 与 35 行，Target.lean 第 14–19 行。两项背景对应预印本第 80 页式（11.7）。",
+      "hypotheses": "第 273 页把计数写成 (c_α^r+o(1))k^α；式（2）先给出唯一的单点比例，k^α 趋向无穷。",
+      "nonvacuity": "证明冻结全称命题可推出原猜想的每个实例。否证意味着存在某一组 r、α，使相应极限不收敛到式（2）确定的幂。",
+      "quantifiers": "对每个固定正整数 r 及允许的 α，沿 k→∞ 取普通计数极限。右端的次数始终取该自然数 r。",
+      "scope_and_credit": "OpenAI 预印本解决 r=2 的限制情形。现有其余引用未给出任意固定 r 的完整解答，完整目标仍按埃尔德什原刊的猜想登记。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5ab05467fe72d2ba6c9de83122fcb6da9ca1dc2b54262f9f4c50e999cbddfce4",
+  "repository": "lean4human/L4H-20261215-034418-2C1D-CommonSmoothnessOfConsecutiveIntegerProducts",
+  "reviewer_operation": "site-review-rzEdlEnS737kpOyU_GEIQmVWECwGWJDRHZVD9qK0lG4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 271 页定义 P、U 及 g，第 272 页式（2）为每个固定的允许指数给出唯一的单点极限，第 273 页页首要求所有固定正块长的乘积计数具有相应幂次的归一化极限。冻结目标保留 r、α、自然数 k→∞、正起点、严格终点、弱素因子阈值与普通计数的归一化。逐项筛选与乘积筛选逐点等价。以式（2）的极限实例化目标前件可恢复原刊全称猜想，原刊全称猜想也通过实数极限唯一性推出冻结目标。式（5）另有 r=1 的反例，在 α=2 时左端等于 c_2=1−log 2，右端为 c_2²。它的真假与本候选的等价验收无关。",
+  "source_digest": "537e7ed44b643b4831b7797b0cb1553cf214b994e453291f7d7db6c02225c694",
+  "target_id": "proposition"
+}
